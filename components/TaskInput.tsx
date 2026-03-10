@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 type TaskInputProps = {
   onSubmit: (value: string) => boolean;
@@ -96,7 +90,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     backgroundColor: "#F8FAFC",
     color: "#0F172A",
-    fontSize: 16,
+    fontSize: 14,
     paddingHorizontal: 16,
     paddingVertical: 14,
   },

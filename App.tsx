@@ -15,8 +15,15 @@ import { TaskItem } from "./components/TaskItem";
 import { useTasks } from "./hooks/useTasks";
 
 export default function App() {
-  const { addTask, counts, filter, filteredTasks, isLoading, setFilter, toggleTask } =
-    useTasks();
+  const {
+    addTask,
+    counts,
+    filter,
+    filteredTasks,
+    isLoading,
+    setFilter,
+    toggleTask,
+  } = useTasks();
 
   const completionRate =
     counts.all === 0 ? 0 : Math.round((counts.completed / counts.all) * 100);
@@ -39,7 +46,8 @@ export default function App() {
             </View>
           </View>
           <Text style={styles.subtitle}>
-            Add tasks, update progress, and keep your list after restarting the app.
+            Add tasks, update progress, and keep your list after restarting the
+            app.
           </Text>
           <View style={styles.progressRow}>
             <View style={styles.progressCopy}>
@@ -70,17 +78,25 @@ export default function App() {
         </View>
 
         <TaskInput onSubmit={addTask} />
-        <FilterTabs counts={counts} selectedFilter={filter} onSelect={setFilter} />
+        <FilterTabs
+          counts={counts}
+          selectedFilter={filter}
+          onSelect={setFilter}
+        />
 
         <FlatList
           data={filteredTasks}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.listContent}
-          renderItem={({ item }) => <TaskItem task={item} onToggle={toggleTask} />}
+          renderItem={({ item }) => (
+            <TaskItem task={item} onToggle={toggleTask} />
+          )}
           ListEmptyComponent={
             <View style={styles.emptyState}>
               <View style={styles.emptyIcon}>
-                <Text style={styles.emptyIconText}>{isLoading ? "..." : "0"}</Text>
+                <Text style={styles.emptyIconText}>
+                  {isLoading ? "..." : "0"}
+                </Text>
               </View>
               <Text style={styles.emptyTitle}>
                 {isLoading ? "Loading tasks..." : "Nothing in this view yet"}
@@ -147,13 +163,13 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "#F8FAFC",
-    fontSize: 30,
+    fontSize: 25,
     fontWeight: "800",
-    lineHeight: 36,
+    lineHeight: 30,
   },
   subtitle: {
     color: "#C9D7E4",
-    fontSize: 15,
+    fontSize: 14,
     lineHeight: 22,
   },
   progressRow: {
@@ -174,12 +190,12 @@ const styles = StyleSheet.create({
   },
   progressTitle: {
     color: "#F8FAFC",
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "700",
   },
   progressText: {
     color: "#9FB3C8",
-    fontSize: 13,
+    fontSize: 12,
     lineHeight: 18,
   },
   progressBadge: {
@@ -194,7 +210,7 @@ const styles = StyleSheet.create({
   },
   progressBadgeValue: {
     color: "#102A43",
-    fontSize: 24,
+    fontSize: 15,
     fontWeight: "800",
   },
   progressBadgeLabel: {
@@ -223,7 +239,7 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     color: "#9FB3C8",
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: "600",
     marginTop: 4,
   },
